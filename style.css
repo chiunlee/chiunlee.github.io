@@ -4,7 +4,7 @@
   --ink: #111113;
   --muted: #8b8b92;
   --line: #e4e4ea;
-  --accent: #ff5a1f;           /* the one accent colour: your name, hover states */
+  --accent: var(--ink);        /* set by theme.js: black (default), green, blue or orange */
   --font: "Geist Mono", "Fragment Mono", ui-monospace, "SF Mono", Menlo, monospace;
   --pad: clamp(16px, 2.2vw, 28px);
   --small: 12px;
@@ -43,11 +43,22 @@ ul, ol { list-style: none; padding: 0; }
   pointer-events: none;
 }
 .top > * { pointer-events: auto; }
-.bio { max-width: 430px; }
+.bio { max-width: 430px; color: var(--muted); }
 .bio .name { color: var(--accent); }
 .bio a { text-decoration: underline; text-underline-offset: 2px; }
 .links { display: flex; gap: clamp(16px, 3vw, 40px); white-space: nowrap; }
 .links span { display: flex; gap: 10px; }
+.links { align-items: center; }
+
+/* colour switcher (filled in by theme.js) */
+.swatches { display: flex; gap: 7px; align-items: center; }
+.swatches button {
+  width: 9px; height: 9px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
+  background: var(--c); transition: box-shadow .2s, transform .2s;
+}
+.swatches button:hover { transform: scale(1.25); }
+.swatches button[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px var(--c); }
+.side .swatches { margin-top: 18px; }
 .top.solid { background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
 
 /* ---------- Hero: logo reveal + cursor image trail (from the Framer site) ---------- */
@@ -233,7 +244,7 @@ html.is-locked .foot { display: none; }
   .corner-bl { max-width: 60%; }
   .corner-bc { display: none; }
   .corner-br { left: var(--pad); right: auto; bottom: calc(var(--pad) + 44px); text-align: left; }
-  .proj { min-height: 80svh; }
+  .proj { min-height: auto; grid-template-rows: auto auto; padding-top: calc(var(--pad) * 5); }
   .p-row-2 { grid-template-columns: 1fr; }
   .side-name { display: none; }
 }
