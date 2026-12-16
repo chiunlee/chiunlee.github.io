@@ -192,6 +192,7 @@ html.is-locked .foot { display: none; }
 .p-hero, .p-row figure { margin: 0; }
 .p-hero img, .p-row img { width: 100%; cursor: zoom-in; }
 .p-hero video, .p-row video { width: 100%; }
+.p-row-1 img, .p-row-1 video { max-height: 88vh; object-fit: contain; }  /* a tall image alone on its row stays within the screen */
 .p-hero .graphic { width: 100%; }
 .p-row figcaption { margin-top: 8px; color: var(--muted); }
 .pixel { image-rendering: pixelated; }
