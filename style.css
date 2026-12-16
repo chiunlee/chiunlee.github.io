@@ -65,7 +65,12 @@ ul, ol { list-style: none; padding: 0; }
 .hero { position: relative; height: 100svh; min-height: 520px; display: grid; place-items: center; overflow: hidden; }
 .hero-center { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 12px; }
 .hero-logo { position: relative; display: block; width: clamp(110px, 13vw, 180px); aspect-ratio: 1; }
-.hero-logo img { width: 100%; height: 100%; }
+.hero-logo img { width: 100%; height: 100%; opacity: 0; }
+/* the logo is painted in the highlight colour: the SVG is used as a mask over a block of --accent */
+.hero-logo::before, .logo::before {
+  content: ""; position: absolute; inset: 0; background: var(--accent);
+  -webkit-mask: url(images/logo.svg) center / contain no-repeat; mask: url(images/logo.svg) center / contain no-repeat;
+}
 /* white mask that slides off to the right, revealing the logo from the left.
    Timing follows the Framer spring: blank for ~0.8 s, then a slow, easing sweep. */
 .curtain {
@@ -104,19 +109,19 @@ ul, ol { list-style: none; padding: 0; }
 html.is-locked, html.is-locked body { overflow: hidden; height: 100%; }
 html.is-locked .foot { display: none; }
 .gate { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 22px; opacity: 0; animation: fade .8s ease 1.9s forwards; }
-.gate label { color: var(--muted); }
+.gate label { color: var(--accent); opacity: .6; }
 .gate input {
-  font: inherit; text-transform: none; letter-spacing: .08em; color: var(--ink);
-  width: 150px; padding: 4px 0; border: 0; border-bottom: 1px solid var(--ink); background: transparent; outline: none;
+  font: inherit; text-transform: none; letter-spacing: .08em; color: var(--accent);
+  width: 150px; padding: 4px 0; border: 0; border-bottom: 1px solid var(--accent); background: transparent; outline: none;
 }
 .gate input:focus { border-color: var(--accent); }
-.gate button { font: inherit; text-transform: inherit; color: var(--ink); background: none; border: 0; padding: 0; cursor: pointer; }
-.gate button:hover { color: var(--accent); }
+.gate button { font: inherit; text-transform: inherit; color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; }
+.gate button:hover { opacity: .6; }
 .gate-msg { flex-basis: 100%; text-align: center; color: var(--accent); min-height: 1.5em; }
 .gate.shake { animation: shake .4s; opacity: 1; }
 @keyframes shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
 .unlocked .gate { display: none; }
-.scroll-hint { display: none; margin-top: 22px; color: var(--muted); }
+.scroll-hint { display: none; margin-top: 22px; color: var(--accent); opacity: .6; }
 .unlocked .scroll-hint { display: block; }
 .gate-page { flex-direction: column; align-items: flex-start; margin: 30vh 0 0; animation-delay: 0s; }
 .gate-page .gate-msg { text-align: left; }
@@ -170,9 +175,9 @@ html.is-locked .foot { display: none; }
   display: flex; flex-direction: column; justify-content: space-between;
   padding: var(--pad);
 }
-.logo { display: block; width: 24px; height: 24px; transition: transform .4s cubic-bezier(.3,1.6,.5,1); }
+.logo { position: relative; display: block; width: 24px; height: 24px; transition: transform .4s cubic-bezier(.3,1.6,.5,1); }
 .logo:hover { transform: rotate(90deg); }
-.logo img { width: 100%; height: 100%; }
+.logo img { width: 100%; height: 100%; opacity: 0; }
 .side-bottom { display: flex; flex-direction: column; }
 .side-name { margin-bottom: 36px; }
 .side nav { display: flex; flex-direction: column; }
