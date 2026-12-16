@@ -210,6 +210,11 @@ html.is-locked .foot { display: none; }
 .p-note { color: var(--muted); }
 
 .p-gallery { display: flex; flex-direction: column; gap: clamp(12px, 1.6vw, 20px); }
+/* chapter heading between image groups ("section 05: Title | subtitle" in project.txt) */
+.p-section { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 56px); margin: clamp(48px, 8vh, 96px) 0 clamp(4px, 1vh, 12px); padding-top: 14px; border-top: 1px solid var(--line); }
+.p-section h2 { font: inherit; font-weight: 500; }
+.p-section h2 span { font-weight: 400; color: var(--muted); }
+.p-section p + p { margin-top: 10px; }
 .p-row { display: grid; gap: clamp(12px, 1.6vw, 20px); align-items: center; }
 .p-row-2 { grid-template-columns: 1fr 1fr; }
 .p-row-3 { grid-template-columns: repeat(3, 1fr); }
@@ -243,7 +248,8 @@ html.is-locked .foot { display: none; }
   .side nav { flex-direction: row; gap: 14px; }
   .side nav a { border: 0; padding: 0; }
   .p-main { margin-left: 0; padding: 24px var(--pad) var(--pad); }
-  .p-two, .block { grid-template-columns: 1fr; }
+  .p-two, .block, .p-section { grid-template-columns: 1fr; }
+  .p-section { gap: 10px; }
   .block { gap: 12px; }
   .p-row-5, .p-row-6, .p-row-7, .p-row-8 { grid-template-columns: repeat(3, 1fr); }
 }
